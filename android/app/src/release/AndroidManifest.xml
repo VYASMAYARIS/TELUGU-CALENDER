@@ -1,0 +1,25 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Requirement R2.1: the shipped app SHALL NOT declare INTERNET.
+
+        The main manifest does not declare it. This release-only override is a
+        belt-and-braces guard: if any dependency, plugin or future edit ever
+        contributes android.permission.INTERNET, the manifest merger strips it
+        from every release build rather than silently shipping it.
+
+        Debug and profile variants intentionally keep INTERNET (see
+        src/debug/AndroidManifest.xml) because the Flutter tool needs a socket
+        to the running app for hot reload and the VM service. Those variants are
+        never distributed.
+    -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
+
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
+
+</manifest>

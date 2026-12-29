@@ -1,0 +1,397 @@
+{
+  "dataVersion": "2027.1.0",
+  "generatedAt": "2026-12-29T23:33:26+05:30",
+  "generator": {
+    "script": "tools/panchang/generate.py",
+    "commit": "9125ab28d49b8e78aeaa6333ee229ef6033e6dbb",
+    "python": "3.12.10",
+    "astronomy-engine": "2.1.19"
+  },
+  "coverage": {
+    "first": "2026-12-01",
+    "last": "2028-01-31",
+    "days": 427,
+    "months": 14
+  },
+  "location": {
+    "name_te": "హైదరాబాద్",
+    "name_en": "Hyderabad, Telangana, India",
+    "latitude": 17.385,
+    "longitude": 78.4867,
+    "height_m": 0.0,
+    "timezone": "Asia/Kolkata",
+    "utc_offset": "+05:30"
+  },
+  "conventions": {
+    "ephemeris": "astronomy-engine (MIT, github.com/cosinekitty/astronomy): geocentric apparent longitudes, true ecliptic of date",
+    "ayanamsa": "Lahiri (Chitra-paksha), Swiss Ephemeris SE_SIDM_LAHIRI definition with IAU 2006 precession; true value includes nutation",
+    "lunarCalendar": "Amanta (month ends at Amavasya); masa named by the solar sign at the opening new moon + 1; no Sankranti in a month = Adhika",
+    "samvatsara": "60-year cycle, changes at Chaitra Shukla Pratipada (new moon opening nija Chaitra); 1987-88 = Prabhava",
+    "panchangamDay": "sunrise to next sunrise; tithi/nakshatra/yoga/karana lists contain every element that overlaps that window, with absolute start and end times",
+    "riseSet": "upper limb with standard refraction, sea-level observer, Hyderabad",
+    "ayana": "sidereal: Uttarayana from Makara Sankranti to Karkataka Sankranti",
+    "ritu": "Chandramana ritu by lunar month (Chaitra-Vaishakha = Vasanta ...)",
+    "rahuYamaGulika": "daytime (sunrise-sunset) divided into 8 parts; weekday segment table",
+    "durmuhurtham": "daytime divided into 15 muhurtas; Sun 14; Mon 9,12; Tue 4 + night 7; Wed 8; Thu 6,12; Fri 4,9; Sat 1,2",
+    "abhijit": "8th of 15 day muhurtas; omitted on Wednesdays",
+    "brahmaMuhurtham": "14th of 15 night muhurtas (previous sunset to sunrise)",
+    "varjyamAmrita": "Muhurta Chintamani 6.49-51 ghati tables, 4 ghatis scaled to the actual nakshatra length",
+    "timePrecision": "rounded to the nearest minute, IST wall clock; a rise/set in the final 30 s of a day is kept at 23:59 of that day rather than crossing midnight",
+    "festivalRules": "tools/panchang/rules.py and festivals_catalog.json; each festival lists its rule in ruleText",
+    "governmentHolidays": "tools/panchang/sources/holidays.json (Telangana G.O.Rt.No.1743 and 1715, Andhra Pradesh G.O.Rt.No.2231)"
+  },
+  "sources": [
+    {
+      "name": "astronomy-engine",
+      "url": "https://github.com/cosinekitty/astronomy",
+      "licence": "MIT",
+      "use": "ephemeris, bundled data derived from it"
+    },
+    {
+      "name": "Skyfield + JPL DE421",
+      "url": "https://rhodesmill.org/skyfield/",
+      "licence": "MIT / public domain (JPL)",
+      "use": "independent cross-check only, not bundled"
+    },
+    {
+      "name": "Telangana G.O.Rt.No.1743 (28-11-2026)",
+      "use": "2027 general and optional holidays"
+    },
+    {
+      "name": "Telangana G.O.Rt.No.1715 (06-12-2025)",
+      "use": "December 2026 holidays"
+    },
+    {
+      "name": "Andhra Pradesh G.O.Rt.No.2231 (30-11-2026)",
+      "use": "2027 general holidays"
+    },
+    {
+      "name": "VedAstro, Prokerala API, nityapanchangam.com, drikpanchang.com, telugucalendar.org",
+      "use": "not used as data sources; see docs/source_evaluation.md"
+    }
+  ],
+  "checksums": {
+    "2026-12": "d3bc3ab0355d935a163a37493d113e5d4618f1498f7119439614c5f3b785c1a3",
+    "2027-01": "392f590cca8d2dc5b1b2d29172716004bb0ff5c9f5623be42fe3899dbadff792",
+    "2027-02": "10cb17eb714977d9914b38694c859d04c8ddc06d5e3cae8f1e1dd7db364445c9",
+    "2027-03": "68d5cddabcf875d792a3c2e206980e9be01c20fb55dba14359a746f1b6faf767",
+    "2027-04": "9f4b2f5717890a728269015f6a4b753044e91912b016f973eb2562f606a2b45b",
+    "2027-05": "0fdbe3824d380ec107ab022d74a458cd23fccf689046e49f0a3cec259ff73339",
+    "2027-06": "07c6a48be91348f367def8f7012408628212fb5564f1b178cc73a55cc94022aa",
+    "2027-07": "764f4935547c33507fa8829f2adcfd6903d6de30102c5b5eb0d0904e30ea8f8a",
+    "2027-08": "3ed05a611f86cfbc31f988b3f1005579a574fb8f4afb8fb7196d019272ed9ac7",
+    "2027-09": "46a3826d7b1060f7ee2159c6136936dc9c1a829f7f5629649f9117e355783474",
+    "2027-10": "bfc01c2ef6e86ba941bf168d1bcbbf4a6b06a1bb1b53092b5f9110c83703ccc8",
+    "2027-11": "db671edbede356d054a32af0e9c781cc20ce79cfbe6e05037103dbc303737a34",
+    "2027-12": "43d0901e73db3d23f96896c089a6a64002fcd8ca485c6805b25262f0047abe20",
+    "2028-01": "ebcd21fefdd63b69f255447cb20845720ef83d40156db9ce602a62a243502e10",
+    "festivals": "1a82fa377a2eabac52b3a9435c9555b9e388d26edf8162d776ba53792b94ad3b"
+  },
+  "validation": {
+    "astronomy_crosscheck": {
+      "status": "automated_pass",
+      "checkedAt": "2026-12-29T23:34:22+05:30",
+      "script": "tools/validate/crosscheck.py",
+      "ephemeris": "Skyfield 1.53 + JPL DE421 (independent of astronomy-engine)",
+      "conventions": "geocentric apparent, true ecliptic of date; sidereal = tropical - true Lahiri; rise/set upper limb, Sun centre -50', Moon centre -34' - semidiameter, topocentric, WGS84 17.3850N 78.4867E h=0",
+      "tolerancesMin": {
+        "sunrise": 2,
+        "sunset": 2,
+        "moonrise": 2,
+        "moonset": 2,
+        "tithi": 2,
+        "karana": 2,
+        "nakshatra": 3,
+        "yoga": 3,
+        "rashi": 3
+      },
+      "skyfieldDeltaTSec": 69.04,
+      "commonBoundaryTimeOffsetSec": -5.9,
+      "riseSet": {
+        "sunrise": {
+          "count": 427,
+          "maxAbsMin": 0.515,
+          "meanMin": -0.008,
+          "meanAbsMin": 0.253,
+          "tolMin": 2,
+          "nullDays": 0,
+          "nullMismatch": [],
+          "pass": true,
+          "over2minCount": 0
+        },
+        "sunset": {
+          "count": 427,
+          "maxAbsMin": 0.517,
+          "meanMin": 0.009,
+          "meanAbsMin": 0.257,
+          "tolMin": 2,
+          "nullDays": 0,
+          "nullMismatch": [],
+          "pass": true,
+          "over2minCount": 0
+        },
+        "moonrise": {
+          "count": 412,
+          "maxAbsMin": 0.505,
+          "meanMin": 0.005,
+          "meanAbsMin": 0.259,
+          "tolMin": 2,
+          "nullDays": 15,
+          "nullMismatch": [],
+          "pass": true,
+          "over2minCount": 0
+        },
+        "moonset": {
+          "count": 413,
+          "maxAbsMin": 0.947,
+          "meanMin": 0.002,
+          "meanAbsMin": 0.254,
+          "tolMin": 2,
+          "nullDays": 14,
+          "nullMismatch": [],
+          "pass": true,
+          "over2minCount": 0
+        }
+      },
+      "boundaries": {
+        "tithi": {
+          "count": 434,
+          "maxAbsMin": 0.628,
+          "meanMin": -0.099,
+          "meanAbsMin": 0.267,
+          "tolMin": 2,
+          "unmatchedData": [],
+          "missingInData": [],
+          "pass": true,
+          "impliedOffsetArcsec": 3.04,
+          "impliedTimeOffsetSec": -5.9,
+          "over2minCount": 0
+        },
+        "karana": {
+          "count": 867,
+          "maxAbsMin": 0.638,
+          "meanMin": -0.104,
+          "meanAbsMin": 0.264,
+          "tolMin": 2,
+          "unmatchedData": [],
+          "missingInData": [],
+          "pass": true,
+          "impliedOffsetArcsec": 3.18,
+          "impliedTimeOffsetSec": -6.2,
+          "over2minCount": 0
+        },
+        "nakshatra": {
+          "count": 423,
+          "maxAbsMin": 0.596,
+          "meanMin": -0.107,
+          "meanAbsMin": 0.257,
+          "tolMin": 3,
+          "unmatchedData": [],
+          "missingInData": [],
+          "pass": true,
+          "impliedOffsetArcsec": 3.49,
+          "impliedTimeOffsetSec": -6.4,
+          "over2minCount": 0
+        },
+        "yoga": {
+          "count": 455,
+          "maxAbsMin": 0.624,
+          "meanMin": -0.113,
+          "meanAbsMin": 0.264,
+          "tolMin": 3,
+          "unmatchedData": [],
+          "missingInData": [],
+          "pass": true,
+          "impliedOffsetArcsec": 4.06,
+          "impliedTimeOffsetSec": -6.8,
+          "over2minCount": 0
+        },
+        "rashi": {
+          "count": 189,
+          "maxAbsMin": 0.584,
+          "meanMin": -0.064,
+          "meanAbsMin": 0.255,
+          "tolMin": 3,
+          "unmatchedData": [],
+          "missingInData": [],
+          "pass": true,
+          "impliedOffsetArcsec": 2.01,
+          "impliedTimeOffsetSec": -3.8,
+          "over2minCount": 0
+        }
+      },
+      "elementAtSunriseDisagreements": 0,
+      "boundarySensitiveDays": [
+        "2027-05-16",
+        "2027-07-27",
+        "2027-09-13",
+        "2027-09-29",
+        "2027-12-09"
+      ],
+      "issues": [],
+      "dataFingerprint": "f0ec84d5dc571ce7"
+    },
+    "ayanamsa": {
+      "status": "automated_pass",
+      "checkedAt": "2026-12-29T23:34:22+05:30",
+      "script": "tools/validate/crosscheck.py",
+      "definition": "23°15'00.658\" (true) on 21 March 1956 0h TT: Indian Astronomical Ephemeris 1989 p.556 footnote revising the Calendar Reform Committee (1955) value 23°15'00\"; quoted in Swiss Ephemeris documentation Appendix E. Definitional anchor, not an independent test.",
+      "model": "mean = definition - IAU2000A nutation at 1956-03-21, carried with IAU 2006 p_A; true = mean + IAU2000A dpsi",
+      "checks": [
+        {
+          "epoch": "2000-01-01 00:00 UT",
+          "kind": "mean",
+          "ours": "23°51'25.32\"",
+          "published": "23°51'25.50\"",
+          "deltaArcsec": -0.18,
+          "tolArcsec": 2.0,
+          "pass": true,
+          "source": "Lahiri mean ayanamsa 1 Jan 2000 = 23°51'25.5\" (Indian Astronomical Ephemeris / ICRC Lahiri definition, figure supplied in the task brief)"
+        },
+        {
+          "epoch": "2000-01-01 00:00 UT",
+          "kind": "true",
+          "ours": "23°51'11.39\"",
+          "published": "23°51'11.00\"",
+          "deltaArcsec": 0.39,
+          "tolArcsec": 3.0,
+          "pass": true,
+          "source": "Lahiri (ICRC) ayanamsa 1 Jan 2000 = 23°51'11\" (Indian Astronomical Ephemeris; published figure)"
+        },
+        {
+          "epoch": "2019-01-01 00:00 UT",
+          "kind": "true",
+          "ours": "24°07'05.78\"",
+          "published": "24°07'06.00\"",
+          "deltaArcsec": -0.22,
+          "tolArcsec": 3.0,
+          "pass": true,
+          "source": "IAE 2019 p.427 true-ayanamsa table, 1 Jan 2019 0h UT = 24°07'06.0\" (as reproduced to 0.1\" in Swiss Ephemeris documentation, Appendix E 'How to compare the Swiss Ephemeris Lahiri Ayanamsha with IAE', astro.com/swisseph/swisseph.htm)"
+        },
+        {
+          "epoch": "2019-01-31 00:00 UT",
+          "kind": "true",
+          "ours": "24°07'10.71\"",
+          "published": "24°07'10.90\"",
+          "deltaArcsec": -0.19,
+          "tolArcsec": 3.0,
+          "pass": true,
+          "source": "IAE 2019 p.427 table, 31 Jan 2019 0h UT = 24°07'10.9\" (same citation)"
+        },
+        {
+          "epoch": "2020-01-01 00:00 UT",
+          "kind": "true",
+          "ours": "24°07'54.63\"",
+          "published": "24°07'54.80\"",
+          "deltaArcsec": -0.17,
+          "tolArcsec": 3.0,
+          "pass": true,
+          "source": "IAE 2020 table, 1 Jan 2020 0h UT = 24°07'54.8\" (same citation; Swiss Ephemeris notes IAE 2020 rounding differs by 0.1\")"
+        }
+      ],
+      "definitionAnchorDeltaArcsec": 0.0,
+      "derivedMeanVsSE_SIDM_LAHIRI_Arcsec": -0.009,
+      "impliedDataOffsetArcsec": {
+        "nakshatra(moon sidereal)": 3.49,
+        "yoga(sun+moon sidereal)": 4.06,
+        "tithi(elongation, ayanamsa-free)": 3.04
+      },
+      "commonTimeOffsetSec": -5.9,
+      "impliedAyanamsaDifferenceArcsec": {
+        "nakshatra": -0.22,
+        "yoga": -0.27
+      },
+      "note": "IAE 2019/2020 values are cited second-hand via the Swiss Ephemeris documentation; a human should confirm against a printed IAE copy and record it in validation/reference_checks.csv",
+      "dataFingerprint": "f0ec84d5dc571ce7"
+    },
+    "structure": {
+      "status": "automated_pass",
+      "checkedAt": "2026-12-29T23:34:15+05:30",
+      "script": "tools/validate/validate.py",
+      "checks": 42193,
+      "failedGroups": {},
+      "failures": [],
+      "adhikaMasa": "none in range",
+      "warnings": [
+        "2027-05-15 karana: last span starts in the next-sunrise minute (2027-05-16T05:44); rounding tie, boundary-sensitive"
+      ],
+      "nullFestivalTextFields": 0,
+      "nullHolidayDescSigFields": 66,
+      "dataFingerprint": "f0ec84d5dc571ce7"
+    },
+    "government_orders": {
+      "status": "automated_pass",
+      "checkedAt": "2026-12-29T23:34:15+05:30",
+      "script": "tools/validate/validate.py",
+      "compared": 31,
+      "match": 30,
+      "knownDifferences": [
+        {
+          "scope": "TG",
+          "festival": "krishnashtami",
+          "orderDate": "2027-08-26",
+          "computed": [
+            "2027-08-24"
+          ],
+          "order": "Telangana G.O.Rt.No.1743",
+          "note": "Telangana order 26-08-2027 vs computed 24-08-2027 (Shravana Krishna Ashtami at nishita). The computed date equals the Andhra Pradesh order (AP G.O.Rt.No.2231: 24-08-2027). Smarta/Vaishnava (and Rohini-yoga) traditions differ; needs traditional review."
+        }
+      ],
+      "mismatches": [],
+      "dataFingerprint": "f0ec84d5dc571ce7"
+    },
+    "manual_reference_checks": {
+      "status": "pending",
+      "file": "validation/reference_checks.csv",
+      "rows": 14,
+      "completed": 0,
+      "note": "none recorded yet",
+      "dataFingerprint": "f0ec84d5dc571ce7"
+    },
+    "traditional_review": {
+      "status": "pending",
+      "festivalsNeedingReview": 29,
+      "ids": [
+        "bhogi",
+        "makara_sankranti",
+        "kanuma",
+        "mukkanuma",
+        "dhanurmasam",
+        "vaikuntha_ekadashi",
+        "maha_shivaratri",
+        "holi",
+        "sri_rama_navami",
+        "narasimha_jayanti",
+        "hanuman_jayanti",
+        "bonalu",
+        "varalakshmi_vratam",
+        "krishnashtami",
+        "vinayaka_chavithi",
+        "engili_pula_bathukamma",
+        "saddula_bathukamma",
+        "maharnavami",
+        "vijayadashami",
+        "atla_taddi",
+        "naraka_chaturdashi",
+        "deepavali",
+        "karthika_pournami",
+        "datta_jayanti",
+        "ekadashi",
+        "pradosham",
+        "sankashti_chaturthi",
+        "pournami",
+        "amavasya"
+      ],
+      "knownDifferences": [
+        "TG krishnashtami 2027-08-26"
+      ],
+      "dataFingerprint": "f0ec84d5dc571ce7"
+    },
+    "telugu_proofreading": {
+      "status": "pending",
+      "nullTextFields": 0,
+      "textsScanned": 1412,
+      "dataFingerprint": "f0ec84d5dc571ce7"
+    }
+  }
+}

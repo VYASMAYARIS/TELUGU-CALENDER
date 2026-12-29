@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+        DEBUG VARIANT ONLY - NEVER DISTRIBUTED.
+
+        The Flutter tool needs a local socket to the running app for hot reload,
+        breakpoints and the Dart VM service, which requires INTERNET.
+
+        Requirement R2.1 ("the Android manifest SHALL NOT declare INTERNET")
+        is satisfied for shipped builds: src/main/AndroidManifest.xml does not
+        declare it, and src/release/AndroidManifest.xml explicitly removes it
+        via tools:node="remove". The app itself makes no network calls and
+        bundles no network package.
+    -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>

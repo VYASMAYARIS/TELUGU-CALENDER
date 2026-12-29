@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+        PROFILE VARIANT ONLY - NEVER DISTRIBUTED.
+
+        Profile builds attach the Dart VM service for performance tracing,
+        which requires INTERNET. See src/debug/AndroidManifest.xml for the full
+        note; release builds have the permission explicitly removed in
+        src/release/AndroidManifest.xml (requirement R2.1).
+    -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>

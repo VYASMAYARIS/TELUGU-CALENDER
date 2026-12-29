@@ -1,0 +1,67 @@
+name: telugu_calendar_2027
+description: "Offline Telugu Panchangam calendar for 2027 (Hyderabad / IST)."
+# Never published to pub.dev.
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.4
+
+# Runtime dependencies are deliberately minimal (requirement R2).
+#   material_ui   -> official flutter.dev Material widget library. Mandatory on
+#                    Flutter 3.50+, where package:flutter/material.dart is
+#                    deprecated in favour of package:material_ui. First-party,
+#                    no network use.
+#   share_plus    -> share the rendered day PNG (design.md section 6)
+#   path_provider -> temp directory for that PNG
+# No network package is permitted, and no HTTP client is reachable from the app.
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+  path_provider: ^2.1.7
+  share_plus: ^13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/
+    - assets/data/months/
+    - assets/art/
+
+  fonts:
+    - family: NotoSansTelugu
+      fonts:
+        - asset: assets/fonts/NotoSansTelugu-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansTelugu-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSansTelugu-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSansTelugu-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/NotoSansTelugu-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/NotoSansTelugu-Black.ttf
+          weight: 900
+    # Noto Sans (OFL 1.1) subset to Basic Latin + Latin-1 punctuation; used for
+    # the English splash wordmark and as fallback for Latin text.
+    - family: NotoSansLatin
+      fonts:
+        - asset: assets/fonts/NotoSansLatin-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansLatin-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSansLatin-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSansLatin-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/NotoSansLatin-Black.ttf
+          weight: 900
