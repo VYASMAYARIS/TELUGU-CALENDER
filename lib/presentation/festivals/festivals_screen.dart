@@ -8,12 +8,10 @@ library;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ist.dart';
-import '../../core/telugu.dart';
 import '../../data/panchang_repository.dart';
 import '../../domain/festival_search.dart';
 import '../../domain/models.dart';
 import '../theme/palette.dart';
-import '../widgets/festival_art.dart';
 import 'festival_detail_screen.dart';
 import 'widgets/festival_filter_chips.dart';
 import 'widgets/festival_row.dart';

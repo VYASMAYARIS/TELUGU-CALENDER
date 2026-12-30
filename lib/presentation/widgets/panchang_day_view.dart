@@ -17,16 +17,22 @@ class PanchangDayView extends StatelessWidget {
     required this.day,
     required this.repo,
     this.padding = const EdgeInsets.fromLTRB(20, 8, 20, 32),
+    this.scrollController,
   });
 
   final PanchangDay day;
   final PanchangRepository repo;
   final EdgeInsets padding;
 
+  /// Optional controller, so the view can be driven by a surrounding
+  /// [DraggableScrollableSheet]. When null the list scrolls on its own.
+  final ScrollController? scrollController;
+
   @override
   Widget build(BuildContext context) {
     final List<Festival> festivals = repo.festivalsForDay(day);
     return ListView(
+      controller: scrollController,
       padding: padding,
       children: <Widget>[
         _header(context),
